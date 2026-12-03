@@ -1,5 +1,5 @@
 // Offline-cache: appen fungerar efter första besöket, även utan nät.
-const CACHE = 'marre-rannan-v5';
+const CACHE = 'marre-rannan-v6';
 const ASSETS = ["sma-ljud.js", "kotten.js", "app.js", "art.js", "art2.js", "art3.js", "engine.js", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "loop.js"];
 
 self.addEventListener('install', (e) => {
