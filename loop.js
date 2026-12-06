@@ -39,7 +39,7 @@ function update(dt) {
   const L2 = LEVELS[level];
   if (fill > 0 && fill < L2.need) idleT = 0; else idleT += dt;
   if (hintT > 0) hintT -= dt;
-  else if (idleT > 20 && pieces.length === 0 && !showHelp) { hintT = 6; idleT = 0; }
+  else if (idleT > 20 && pieces.length === 0 && !showHelp) { hintT = 6; idleT = 0; report('hint'); }
 }
 
 function draw() {

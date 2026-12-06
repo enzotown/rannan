@@ -1,4 +1,7 @@
 // app.js — nivåer, inmatning och spelets gång
+// Skolappar's snippet (kotten.js from skolappar.org): anonymous round counts for class mode
+const report = (name, value) => window.skolappar?.event(name, value);
+
 const LEVELS = [
   { faucet: 232, pot: 470, need: 26, hint: [['r', 0, 0], ['r', 1, 1], ['r', 2, 2]] },
   { faucet: 605, pot: 335, need: 30, hint: [['l', 4, 0], ['l', 3, 1], ['l', 2, 2], ['l', 1, 3]] },
@@ -19,10 +22,15 @@ function loadLevel(n) {
   flowing = false; fill = 0; celebrate = 0; hintT = 0; idleT = 0; spawnAcc = 0;
   drag = null; sel = null;
   waterSound(0);
+  if (level > 0) report('level', level + 1);
+  // the first level loads with the page, before the deferred snippet has run
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => report('round_start'), { once: true });
+  else report('round_start');
 }
 
 function win() {
   celebrate = 3.2;
+  report('round_done', 100);
   chime();
   const L = LEVELS[level];
   for (let i = 0; i < 70; i++) {
